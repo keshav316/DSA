@@ -24,11 +24,29 @@ four.right = ten
 five.left = three
 five.right = four
 
-def preorder_traversal(root):
+def preorder_traversal(root): # root | left | right
     if root is None:
         return
     print(root.val, end=" ")
     preorder_traversal(root.left)
     preorder_traversal(root.right)
-
+print("Preorder Traversal: ", end="")
 preorder_traversal(five)
+
+def inorder_traversal(root): # left | root | right
+    if root is None:
+        return 
+    inorder_traversal(root.left)
+    print(root.val, end=" ")
+    inorder_traversal(root.right)
+print("\nInorder Traversal: ", end="")
+inorder_traversal(five)
+
+def postorder_traversal(root): # left | right | root
+    if root is None:
+        return 
+    postorder_traversal(root.left)
+    postorder_traversal(root.right)
+    print(root.val, end=" ")
+print("\nPostorder Traversal: ", end="")
+postorder_traversal(five)
